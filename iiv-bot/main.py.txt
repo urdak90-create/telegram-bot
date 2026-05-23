@@ -1,0 +1,13 @@
+import telebot
+import os
+
+# Tokenni o'z botingiz tokeni bilan almashtiring!
+TOKEN = '8966162102:AAGo5JVfjGHF46R4cL_XQ18okmsZnFB8tUw'
+bot = telebot.TeleBot(TOKEN)
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "Salom! Bot ishga tushdi.")
+
+# Botni uzluksiz ishlashini ta'minlaydi
+bot.infinity_polling()
